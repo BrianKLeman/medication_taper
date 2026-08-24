@@ -13,7 +13,7 @@
   transform: translate(-50%, -50%);
   background-color: white;
   border-radius: 10px;
-  border-color: grey;
+  border-color: var(--lightAccent);
   border-width: 3px;
   border-style: solid;
   box-shadow: 12px 12px 12px rgba(0, 0, 0, 0.15);
