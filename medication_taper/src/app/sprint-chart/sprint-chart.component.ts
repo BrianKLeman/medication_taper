@@ -22,7 +22,7 @@ export class SprintChartComponent {
   public createBurndownChart(tasks : ITasksGroupsViewModel[], sprint : ISprint){
      let data = this.createTasksRemainingOnEachDay(tasks, sprint);
     
-      if(!data)
+      if(!data || data.length == 0)
         return;
       // Declare the chart dimensions and margins.
       const width = 1200;
@@ -113,7 +113,9 @@ export class SprintChartComponent {
   }
   
   private createTasksRemainingOnEachDay( tasks : ITasksGroupsViewModel[], board : ISprint) : IBurndownEntry[]{
-    const countTasks = tasks.map( (t : ITasksGroupsViewModel) => 1).reduce( (prev : number, total : number ) => prev + total);
+    const countTasks = tasks.length;
+    if(countTasks == 0)
+      return [];
     const countPoints = tasks.map((t : ITasksGroupsViewModel) => t.Task.Estimate ?? 0).reduce((p, c) => p + c);
 
     // Create a burndown Entry for every day of the sprint
