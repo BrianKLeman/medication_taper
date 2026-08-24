@@ -8,6 +8,7 @@ import { TaskFormComponent } from '../task-form/task-form.component';
 import { ISubTask, SubTasksService } from '../sub-tasks-edit/sub-tasks.service';
 import { SubTasksFormComponent } from '../sub-tasks-form/sub-tasks-form.component';
 import { SprintTaskChartComponent } from '../sprint-task-chart/sprint-task-chart.component';
+import { LoadingService, LoadingStatus } from '../loading-service.service';
 
 @Component({
     selector: 'app-story-kanban-board',
@@ -21,7 +22,8 @@ export class StoryKanbanBoardComponent implements AfterViewInit {
               private dialog : MatDialog,
               private sprintsService : SprintsService,
             private subTasksService : SubTasksService,
-          private taskLinksService : TaskLinksService){   
+          private taskLinksService : TaskLinksService,
+        private readonly loadingService : LoadingService){   
   }
 
   @Input()
@@ -88,6 +90,8 @@ export class StoryKanbanBoardComponent implements AfterViewInit {
     return tasks;
   }
   private async refresh(){
+    const loadingID = this.loadingService.AddLoadingStatus("Refreshing Board", LoadingStatus.IN_PROGRESS);
+    
     let tasks = [];
     if(this.table.trim() == ""){
       tasks = await this.tasksService.getAllForPersonWithExtras() ?? [];
@@ -104,7 +108,7 @@ export class StoryKanbanBoardComponent implements AfterViewInit {
       this.chartComponent.createBurndownChart(tasks, sprint); 
     this.Tasks = [...tasks];
     
-   
+   this.loadingService.notifyDoneWithStatusID(loadingID);
 
   }
   public Tasks : ITasksGroupsViewModel[] = [];

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ILearningAim, LearningAimsService } from './learning-aims.service';
 import { TimezonesService } from '../timezones.service';
+import { LoadingService, LoadingStatus } from '../loading-service.service';
 
 @Component({
     selector: 'learning-aims-table',
@@ -12,6 +13,7 @@ export class LearningAimsTableComponent implements OnInit {
 
   constructor(private aimsService : LearningAimsService,
     private timeService : TimezonesService,
+    private loadingService : LoadingService
   ){
   }
   async ngOnInit(): Promise<void> {
@@ -33,8 +35,10 @@ export class LearningAimsTableComponent implements OnInit {
   }
 
   public async refreshAims(){
+    const loadingID = this.loadingService.AddLoadingStatus("Fetching aims...", LoadingStatus.IN_PROGRESS);
       let x = await this.aimsService.getAllAimsForPerson();
       this.aims = x ?? [];
+      this.loadingService.notifyDoneWithStatusID(loadingID);
       console.log("Refreshed Aims "+ x?.length);
       return x?.length ?? 0;
   }

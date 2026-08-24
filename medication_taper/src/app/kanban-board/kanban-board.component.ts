@@ -10,6 +10,7 @@ import { FeaturesService, IFeature } from '../features.service';
 import { SprintChartComponent } from '../sprint-chart/sprint-chart.component';
 import { TaskLinksService } from '../link-task-to/task-links.service';
 import { EpicDialogComponent } from '../epic-dialog/epic-dialog.component';
+import { LoadingService, LoadingStatus } from '../loading-service.service';
 
 @Component({
     selector: 'app-kanban-board',
@@ -25,7 +26,8 @@ export class KanbanBoardComponent implements AfterViewInit {
              private groupsService : GroupsService,
               private sprintsService : SprintsService,
             private featuresService : FeaturesService,
-          private taskLinksService : TaskLinksService){   
+          private taskLinksService : TaskLinksService,
+        private loadingService : LoadingService){   
   }
 
   @Input()
@@ -107,6 +109,9 @@ export class KanbanBoardComponent implements AfterViewInit {
     return tasks;
   }
   private async refresh(){
+
+    const loadingID = this.loadingService.AddLoadingStatus("Refreshing Board", LoadingStatus.IN_PROGRESS);
+
     let features : IFeature[] = [];
     let tasks = [];
     if(this.table.trim() == ""){
@@ -170,7 +175,7 @@ export class KanbanBoardComponent implements AfterViewInit {
     {
       return value.Task.Status == IN_REVIEW;
     }));
-
+    this.loadingService.notifyDoneWithStatusID(loadingID);
   }
   public Tasks : ITasksGroupsViewModel[] = [];
 
