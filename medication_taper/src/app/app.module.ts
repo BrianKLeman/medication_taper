@@ -1,5 +1,5 @@
 /* Angular imports */
-import { NgModule } from '@angular/core';
+import { ErrorHandler, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -58,6 +58,8 @@ import { SprintTaskChartComponent } from './sprint-task-chart/sprint-task-chart.
 import { RoadmapDialogComponent } from './roadmap-dialog/roadmap-dialog.component'
 import { EpicDialogComponent } from './epic-dialog/epic-dialog.component';
 import { LoadingBoxComponent } from './loading-box/loading-box.component';
+import { ErrorViewerComponent } from './error-viewer/error-viewer.component';
+import { GlobalErrorHandlerService } from './global-error-handler.service';
 /* Register Module */
 @NgModule({ declarations: [
         AppComponent,
@@ -98,7 +100,8 @@ import { LoadingBoxComponent } from './loading-box/loading-box.component';
         SprintTaskChartComponent,
         RoadmapDialogComponent,
         EpicDialogComponent,
-        LoadingBoxComponent
+        LoadingBoxComponent,
+        ErrorViewerComponent
     ],
     bootstrap: [AppComponent], imports: [BrowserModule,
         AppRoutingModule,
@@ -117,6 +120,7 @@ import { LoadingBoxComponent } from './loading-box/loading-box.component';
         MatDividerModule,
         MatButtonModule], providers: [
         { provide: HTTP_INTERCEPTORS, useClass: AuthHttpInterceptorService, multi: true },
+        { provide: ErrorHandler, useClass: GlobalErrorHandlerService},
         provideHttpClient(withInterceptorsFromDi())
     ] })
 export class AppModule { }

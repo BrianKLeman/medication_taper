@@ -1,0 +1,6 @@
+<mat-expansion-panel *ngIf="HasErrors()">
+    <mat-expansion-panel-header>
+        <mat-panel-title>Errors</mat-panel-title>
+    </mat-expansion-panel-header>
+    <p *ngFor="let e of GetErrors()">{{ e.Description }}</p>
+</mat-expansion-panel>
