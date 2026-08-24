@@ -6,6 +6,7 @@ import { AuthDialogComponent } from '../auth-dialog/auth-dialog.component';
 import { TokenService } from '../token.service';
 import { TimezonesService } from '../timezones.service';
 import { AddMedicationComponent } from '../add-medication/add-medication.component';
+import { LoadingService, LoadingStatus } from '../loading-service.service';
 
 @Component({
     selector: 'medication-doses-table',
@@ -17,7 +18,8 @@ export class MedicationDosesTableComponent implements OnInit {
   constructor(private readonly service : MedicationDosesService,
     private readonly tokenService : TokenService,
     private readonly adjustTime : TimezonesService,
-    private readonly dialog : MatDialog    ){
+    private readonly dialog : MatDialog,
+  private readonly loadingService : LoadingService    ){
 
   }
 
@@ -28,7 +30,9 @@ export class MedicationDosesTableComponent implements OnInit {
   }
   public filteredModel : IReport[] = [];
   async ngOnInit() {
+    const statusID = this.loadingService.AddLoadingStatus("Fetching Medication Records", LoadingStatus.IN_PROGRESS);
    await this.reload();
+    this.loadingService.notifyDoneWithStatusID(statusID);
   }
 
   public doFilter(arg : any ){

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { TimezonesService } from '../timezones.service';
 import { IProject, ProjectsService } from './projects.service';
 import { AdhocTablesService, IAdhocTable } from '../adhoc-tables/adhoctables.service';
+import { LoadingService, LoadingStatus } from '../loading-service.service';
 
 @Component({
     selector: 'projects-table',
@@ -13,10 +14,13 @@ export class ProjectsTableComponent {
   constructor(private projectsService : ProjectsService,
     private adhocTablesService : AdhocTablesService,
     private timeService : TimezonesService,
+    private readonly loadingService : LoadingService
   ){
   }
   async ngOnInit(): Promise<void> {
+    let statusID = this.loadingService.AddLoadingStatus("Fetching Project Records", LoadingStatus.IN_PROGRESS)
     await this.refresh();
+    this.loadingService.notifyDoneWithStatusID(statusID);
   }
 
   async showNotes(project : IProject){

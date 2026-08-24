@@ -1,0 +1,5 @@
+<!--  Originally from claude.ai -->
+<div class="loading-box top" *ngIf="hasNotifications()">
+      <div class="spinner top"></div>
+      <span *ngFor="let notification of getNotifications()" class="top loading-message">{{ notification.ID}} - {{ notification.Description }}</span>
+    </div>

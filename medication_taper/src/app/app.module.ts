@@ -57,6 +57,7 @@ import { StoryKanbanBoardComponent } from './story-kanban-board/story-kanban-boa
 import { SprintTaskChartComponent } from './sprint-task-chart/sprint-task-chart.component';
 import { RoadmapDialogComponent } from './roadmap-dialog/roadmap-dialog.component'
 import { EpicDialogComponent } from './epic-dialog/epic-dialog.component';
+import { LoadingBoxComponent } from './loading-box/loading-box.component';
 /* Register Module */
 @NgModule({ declarations: [
         AppComponent,
@@ -96,7 +97,8 @@ import { EpicDialogComponent } from './epic-dialog/epic-dialog.component';
         StoryKanbanBoardComponent,
         SprintTaskChartComponent,
         RoadmapDialogComponent,
-        EpicDialogComponent
+        EpicDialogComponent,
+        LoadingBoxComponent
     ],
     bootstrap: [AppComponent], imports: [BrowserModule,
         AppRoutingModule,
