@@ -26,6 +26,7 @@ public constructor(@Inject(MAT_DIALOG_DATA)
 
       if(!data.dose){
         let now = new Date(Date.now());
+        this.date = now.toISOString();
         this.currentDose = this.CreateNewDose(now, data.prescriptionId);
         
       } else {
@@ -90,8 +91,8 @@ public constructor(@Inject(MAT_DIALOG_DATA)
     n.PrescriptionId = this.selectedPrescriptionId;
   }
 
-  tabletWeight_mg : number = 0;
-  doseWeight_mg : number = 0;
+  tabletWeight_mg : number = 1;
+  doseWeight_mg : number = 1;
 
   setSelectedPrescription(prescriptionId : number){
     

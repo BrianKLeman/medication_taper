@@ -53,6 +53,6 @@
 </mat-dialog-content>
 <mat-dialog-actions align="end">
     <!-- scriptId control can be pristine because there is no blank value-->
-    <button mat-button [mat-dialog-close]="true" (click)="SaveMedication()" [disabled]="inputDate.invalid || inputDate.pristine ||  scriptId.invalid || tabletWeight.invalid || tabletWeight.pristine || tabletPortion.invalid || tabletPortion.pristine" cdkFocusInitial>Save</button>        
+    <button mat-button [mat-dialog-close]="true" (click)="SaveMedication()" [disabled]="inputDate.invalid || inputDate.pristine ||  scriptId.invalid || tabletWeight.invalid || tabletPortion.invalid" cdkFocusInitial>Save</button>        
     <button mat-button mat-dialog-close>Cancel</button>
 </mat-dialog-actions>
