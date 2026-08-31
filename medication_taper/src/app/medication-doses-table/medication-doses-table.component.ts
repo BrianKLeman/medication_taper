@@ -11,24 +11,30 @@ import { LoadingService, LoadingStatus } from '../loading-service.service';
 @Component({
     selector: 'medication-doses-table',
     templateUrl: './medication-doses-table.component.html',
-    styleUrls: ['./../app.component.css'],
+    styleUrls: ['./../app.component.css','./medication-doses-table.component.css'],
     standalone: false
 })
-export class MedicationDosesTableComponent implements OnInit {
-  constructor(private readonly service : MedicationDosesService,
+export class MedicationDosesTableComponent implements OnInit {  
+  displayedColumns: string[] = [ "expand", "DateConsumed", "TimeConsumed", "Name","DoseMG","DoseTakenMG", "Percent","AccumulatedMg","RemainingMg", "Commands"];
+  
+  dataSource : IReport[] = [];
+  expandedElement: any | null = null;
+  constructor(
+   private readonly service : MedicationDosesService,
     private readonly tokenService : TokenService,
-    private readonly adjustTime : TimezonesService,
     private readonly dialog : MatDialog,
-  private readonly loadingService : LoadingService    ){
+  private readonly loadingService : LoadingService 
+  ){
 
   }
+  
+  public filteredModel : IReport[] = [];  
 
   public isLoggedIn(){
     let token = this.tokenService.Token?.Token?.trim();
-
     return token != null && token != ""; 
   }
-  public filteredModel : IReport[] = [];
+
   async ngOnInit() {
     const statusID = this.loadingService.AddLoadingStatus("Fetching Medication Records", LoadingStatus.IN_PROGRESS);
    await this.reload();
@@ -51,7 +57,6 @@ export class MedicationDosesTableComponent implements OnInit {
   }
 
   
-  @Input()
   model : IReport[] = [];
 
   public async delete(medication : number){
@@ -136,9 +141,6 @@ export class MedicationDosesTableComponent implements OnInit {
 
   
 
-  public adjustForTimeZone(date : Date) : Date{
-    return this.adjustTime.adjustForTimezone(new Date(date));
-  }
 }
 
 export class ColourStop
