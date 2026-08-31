@@ -24,16 +24,19 @@ public constructor(@Inject(MAT_DIALOG_DATA)
                 private medicationService : PrescriptionsService 
                ){
 
-      if(!data.dose){
+      if(!data.dose || data.dose == null){
         let now = new Date(Date.now());
-        this.date = now.toISOString();
+        this.date = this.formatForDatetimeLocal(now);
         this.currentDose = this.CreateNewDose(now, data.prescriptionId);
         
       } else {
         this.currentDose = data.dose;
         
         // I need to correct the date time because the server is adjusting it.
-        this.date = this.currentDose.DateTimeConsumed;
+        if(this.currentDose.DateTimeConsumed)
+          this.date = this.formatForDatetimeLocal(new Date(this.currentDose.DateTimeConsumed));
+        else
+          this.date = this.formatForDatetimeLocal(new Date(Date.now()));
       }
       
   }
@@ -49,7 +52,7 @@ public constructor(@Inject(MAT_DIALOG_DATA)
   prescriptions : IPrescription[] = [];
 
   private CreateNewDose(now : Date, prescriptionId : number) : IMedication {    
-    this.setDateAndTime(now);
+    
     let dose = <IMedication>{ 
       DateTimeConsumed : now.toISOString(), 
       Id : 0, 
@@ -68,13 +71,10 @@ public constructor(@Inject(MAT_DIALOG_DATA)
       this.service.createNew(this.currentDose); 
   }  
   
-  date : string = "";
+  date : string;
   currentDose : IMedication;
   option = ""; // used for note type links.
 
-  private setDateAndTime(d : Date){
-        this.date = d.toISOString();
-  }
 
   selectedPrescription : IPrescription | null = null;
   selectedPrescriptionId = 0;
@@ -98,4 +98,10 @@ public constructor(@Inject(MAT_DIALOG_DATA)
     
     this.selectedPrescription = this.prescriptions.find( x => x.Id == prescriptionId) ?? null;
   }
+
+  // padding function provided by claude - datetime-local not binding value but datetime type does
+  formatForDatetimeLocal(date: Date): string {
+  const pad = (n: number) => n.toString().padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
 }

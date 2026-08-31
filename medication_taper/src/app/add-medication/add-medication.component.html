@@ -41,8 +41,8 @@
             <tr>
                 <td>DateTime</td>
                 <td>                           
-                <input #inputDate="ngModel" id="date_time" name="date" type="datetime-local" [(ngModel)]="date" required validate/> 
-                <div [hidden]="inputDate.valid || inputDate.pristine" class="alert alert-danger">
+                <input cdkFocusInitial #inputDate="ngModel" id="date" name="date" type="datetime-local" [(ngModel)]="date" required validate/> 
+                <div [hidden]="inputDate.valid" class="alert alert-danger">
                     Date is required
                     </div>
                 </td>
@@ -53,6 +53,6 @@
 </mat-dialog-content>
 <mat-dialog-actions align="end">
     <!-- scriptId control can be pristine because there is no blank value-->
-    <button mat-button [mat-dialog-close]="true" (click)="SaveMedication()" [disabled]="inputDate.invalid || inputDate.pristine ||  scriptId.invalid || tabletWeight.invalid || tabletPortion.invalid" cdkFocusInitial>Save</button>        
+    <button mat-button [mat-dialog-close]="true" (click)="SaveMedication()" [disabled]="inputDate.invalid ||  scriptId.invalid || tabletWeight.invalid || tabletPortion.invalid" >Save</button>        
     <button mat-button mat-dialog-close>Cancel</button>
 </mat-dialog-actions>
