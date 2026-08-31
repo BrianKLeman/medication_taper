@@ -1,0 +1,18 @@
+
+/* partly from    from claude.ai 
+   for prompt: how do i add a different row in mat-table, so like a master detail row-->*/
+tr.detail-row {
+  height: 0;
+}
+
+tr.element-row:not(.expanded-row):hover {
+  background: whitesmoke;
+}
+
+.element-row td {
+  border-bottom-width: 0;
+}
+
+.element-detail {
+  overflow: hidden;
+}

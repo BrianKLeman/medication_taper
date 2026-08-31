@@ -1,115 +1,106 @@
 
-<table class="tableBody">
-  <thead class="tableHeader">
-    @if (isLoggedIn()) {
-      <th>Show Notes</th>
-    }
-    <th>Medication Name</th>
-    <th>Date</th>
-    <th>Time</th>
-    <th>Prescribed Dose (mg)</th>
-    <th>Amount (mg)</th>
-    <th class="calculatedText">Portion of Prescribed</th>
-    <th class="calculatedText">Estimated  mg</th>
-    <th class="calculatedText">Estimated Remaining (mg)</th>
-    @if (isLoggedIn()) {
-      <th>Commands</th>
-    }
-  </thead>
-  <tbody>
+<table mat-table [dataSource]="filteredModel" multiTemplateDataRows class="mat-shadow-2">
 
-    <tr>
-      @if (isLoggedIn()) {
-        <td class="filterCell filterRowCell">Filters</td>
-      }
-      <td class="filterCell filterRowCell">
-        <table  class="filterTable">
-          <tr>
-            <td>
-              <label for="prescriptionName">Compound Name: </label>
-            </td>
-            <td>
-              <select id="prescriptionName" name="prescriptionName" (change)="doFilter($event)">
-                <option value="Olanzapine">Olanzapine</option>
-                <option value="Sertraline">Sertraline</option>
-                <option value="None" selected></option>
-              </select>
-            </td>
-          </tr>
-        </table>
+  <!--- Note that these columns can be defined in any order.
+        The actual rendered columns are set as a property on the row definition" -->
 
-      </td>
-      <td class="filterCell filterRowCell">
-        <!-- <input type="date"/>
-        <form>
-          <table  class="filterTable">
-            <tr>
-              <td>
-                <label for="FromDate">From Date: </label>
-              </td>
-              <td>
-                <input id="FromDate" name="FromDate" type="date"/>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <label for="ToDate">To Date: </label>
-              </td>
-              <td>
-                <input id="ToDate" name="ToDate" type="date"/>
-              </td>
-            </tr>
-          </table>
-        </form> -->
-      </td>
-      <td class="filterCell filterRowCell">
-        <!-- <input type="time"/> -->
-      </td>
-      <td class="filterCell filterRowCell">
+  <!-- Expand toggle column 
+   from claude.ai 
+   for prompt: how do i add a different row in mat-table, so like a master detail row-->
+  <ng-container matColumnDef="expand">
+    <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-icon-button (click)="showNotes(element);">
+        <mat-icon>{{expandedElement === element ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}}</mat-icon>
+      </button>
+    </td>
+  </ng-container>
 
-      </td>
-      <td class="calculatedText filterRowCell"></td>
-      <td class="calculatedText filterRowCell"></td>
-      <td class="calculatedText filterRowCell"></td>
-      <td class="calculatedText filterRowCell number">
-      &Sigma;: {{sumRemaining('Olanzapine') | number : '1.2-2'}}</td>
-      @if (isLoggedIn()) {
-        <td class="filterRowCell"></td>
-      }
-    </tr>
-    @for (d of filteredModel; track d; let i = $index) {
-      <tr  [ngClass]="{'altTableRow' : i%2 == 0}">
-        <ng-container>
-          @if (isLoggedIn()) {
-            <td><button (click)="this.showNotes(d)" class="action"><i class="bi bi-sticky-fill"></i></button></td>
-          }
-          <td class="text">{{ d.Name }}</td>
-          <td class="date">{{d.DateTimeConsumed | date: 'fullDate'}}</td>
-          <!-- use number class to right align it.-->
-          <td class="number">{{this.adjustForTimeZone(d.DateTimeConsumed) | date: 'shortTime'}}</td>
-          <td class="number">{{d.DoseMG | number: '1.1-1'}}</td><!---->
-          <td id="percent" class="number">{{ d.DoseTakenMG | number: '1.2-2'}}</td>
-          <td id="percent" class="number calculatedText trafficLightsBackground" [ngStyle]="{'background': this.trafficLights(d)}">{{ this.portionTaken(d) | percent}}</td>
-          <td class="number calculatedText">{{d.AccumulatedMg | number: '1.2-2'}}</td>
-          <td class="number calculatedText">{{d.RemainingMg | number: '1.2-2'}}</td>
-          @if (isLoggedIn()) {
-            <td>
+  <!-- Date Column -->
+  <ng-container matColumnDef="DateConsumed">
+    <th mat-header-cell *matHeaderCellDef> Date </th>
+    <td mat-cell class="date" *matCellDef="let element"> {{element.DateTimeConsumed | date: 'fullDate'}} </td>
+  </ng-container>
+
+   <!-- Date Column -->
+  <ng-container matColumnDef="TimeConsumed">
+    <th mat-header-cell *matHeaderCellDef> Time </th>
+    <td mat-cell class="date" *matCellDef="let element"> {{element.DateTimeConsumed | date: 'shortTime'}} </td>
+  </ng-container>
+
+  <!-- Name Column -->
+  <ng-container matColumnDef="Name">
+    <th mat-header-cell *matHeaderCellDef> Name </th>
+    <td mat-cell class="text" *matCellDef="let element"> {{element.Name}} </td>
+  </ng-container>
+
+  <!-- Weight Column -->
+  <ng-container matColumnDef="DoseMG">
+    <th mat-header-cell *matHeaderCellDef> Dose (mg) </th>
+    <td mat-cell class="number" *matCellDef="let element"> {{element.DoseMG  | number: '1.1-1'}} </td>
+  </ng-container>
+
+  <!-- Dose Taken Column -->
+  <ng-container matColumnDef="DoseTakenMG">
+    <th mat-header-cell *matHeaderCellDef> Dose Taken (mg) </th>
+    <td mat-cell class="number" *matCellDef="let element"> {{element.DoseTakenMG | number: '1.1-1'}} </td>
+  </ng-container>
+
+  <!-- Percent Column -->
+  <ng-container matColumnDef="Percent">
+    <th class="calculatedText" mat-header-cell *matHeaderCellDef> Portion of Prescribed </th>
+    <td id="percent" mat-cell [ngStyle]="{'background': this.trafficLights(element)}" class="number calculatedText trafficLightsBackground" *matCellDef="let element">{{ this.portionTaken(element) | percent}}</td>
+  </ng-container>
+
+  <!-- Accumulated Mg Column -->
+  <ng-container matColumnDef="AccumulatedMg">
+    <th mat-header-cell class="calculatedText" *matHeaderCellDef> Accumulated (mg) </th>
+    <td mat-cell class="number" *matCellDef="let element"> {{element.AccumulatedMg | number: '1.2-2'}} </td>
+  </ng-container>
+
+  <!-- Remaining mg Column -->
+  <ng-container matColumnDef="RemainingMg">
+    <th mat-header-cell class="calculatedText" *matHeaderCellDef> Remaining (mg) </th>
+    <td mat-cell class="number" *matCellDef="let element"> {{element.RemainingMg | number: '1.2-2'}} </td>
+  </ng-container>
+
+  <!-- Commands Column -->
+  <ng-container matColumnDef="Commands">
+    <th mat-header-cell class="calculatedText" *matHeaderCellDef> Commands </th>
+         @if (isLoggedIn()) {
+            <td *matCellDef="let element">
               <span>
-                <button (click)="delete(d.Id)" class="dangerButton action"><i class="bi bi-trash3"></i></button>
-                <button (click)="repeat(d);" class="action"><i class="bi bi-repeat-1"></i></button>
-                <button (click)="addNew(d);" class="action"><i class="bi bi-plus"></i></button>
+                <button (click)="delete(element.Id)" class="dangerButton action"><i class="bi bi-trash3"></i></button>
+                <button (click)="repeat(element);" class="action"><i class="bi bi-repeat-1"></i></button>
+                <button (click)="addNew(element);" class="action"><i class="bi bi-plus"></i></button>
               </span>
             </td>
           }
-        </ng-container>
-      </tr>
-      @if (d.ShowNotes) {
-        <tr [ngClass]="{'altTableRow' : i%2 == 0}" >
-          <td colspan="8">
-            <app-notes-table [datetime]="d.DateTimeConsumed" [showNotes]="d.ShowNotes"></app-notes-table>
-          </td>
-        </tr>
-      }
+  </ng-container>
+
+   <!-- Detail row template -->
+  <ng-container matColumnDef="expandedDetail">
+   
+    <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns.length">
+    @if( element.ShowNotes){
+        <div class="element-detail" [attr.colspan]="displayedColumns.length">
+        <app-notes-table [datetime]="element.DateTimeConsumed" [showNotes]="element.ShowNotes" [attr.colspan]="displayedColumns.length"></app-notes-table>
+      </div>
     }
-  </tbody>
+    </td>
+
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+  <tr mat-row *matRowDef="let element; columns: displayedColumns;"
+      class="element-row"
+      [class.expanded-row]="expandedElement === element"
+      (click)="expandedElement = expandedElement === element ? null : element"></tr>
+  <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="detail-row"></tr>
 </table>
+<mat-paginator [pageSizeOptions]="[5, 10, 20]"
+                 showFirstLastButtons
+                 aria-label="Select page of medication doses">
+  </mat-paginator>
+

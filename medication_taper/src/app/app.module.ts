@@ -16,6 +16,8 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle'
 import { MatTreeModule } from '@angular/material/tree';
 import {MatDividerModule} from '@angular/material/divider';
 import {MatButtonModule} from '@angular/material/button';
+import {MatTableModule } from '@angular/material/table';
+import {MatPaginatorModule} from '@angular/material/paginator';
 /* Homemade imports*/
 import { AppComponent } from './app.component';
 import { PrescriptionsTableComponent } from './prescriptions-table/prescriptions-table.component';
@@ -118,7 +120,8 @@ import { GlobalErrorHandlerService } from './global-error-handler.service';
         MatSlideToggleModule,
         MatTreeModule,
         MatDividerModule,
-        MatButtonModule], providers: [
+        MatButtonModule,
+        MatTableModule, MatPaginatorModule], providers: [
         { provide: HTTP_INTERCEPTORS, useClass: AuthHttpInterceptorService, multi: true },
         { provide: ErrorHandler, useClass: GlobalErrorHandlerService},
         provideHttpClient(withInterceptorsFromDi())
