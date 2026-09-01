@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ErrorViewerComponent } from './error-viewer.component';
+import { AppModule } from '../app.module';
 
 describe('ErrorViewerComponent', () => {
   let component: ErrorViewerComponent;
@@ -8,7 +9,7 @@ describe('ErrorViewerComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ErrorViewerComponent]
+      imports: [ AppModule]
     })
     .compileComponents();
 

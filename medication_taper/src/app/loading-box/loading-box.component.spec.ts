@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LoadingBoxComponent } from './loading-box.component';
+import { AppModule } from '../app.module';
 
 describe('LoadingBoxComponent', () => {
   let component: LoadingBoxComponent;
@@ -8,7 +9,7 @@ describe('LoadingBoxComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LoadingBoxComponent]
+      imports: [AppModule]
     })
     .compileComponents();
 

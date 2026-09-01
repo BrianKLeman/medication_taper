@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MedicationDosesTableComponent } from './medication-doses-table.component';
+import { AppModule } from '../app.module';
 
 describe('MedicationDosesTableComponent', () => {
   let component: MedicationDosesTableComponent;
@@ -8,7 +9,7 @@ describe('MedicationDosesTableComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MedicationDosesTableComponent]
+      imports: [AppModule]
     });
     fixture = TestBed.createComponent(MedicationDosesTableComponent);
     component = fixture.componentInstance;

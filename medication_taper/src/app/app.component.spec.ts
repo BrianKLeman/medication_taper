@@ -3,10 +3,14 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { AppComponent } from './app.component';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTabsModule } from '@angular/material/tabs';
+import { ErrorViewerComponent } from './error-viewer/error-viewer.component';
+import { LoadingBoxComponent } from './loading-box/loading-box.component';
+import { AppModule } from './app.module';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 describe('AppComponent', () => {
   beforeEach(() => TestBed.configureTestingModule({
-    imports: [MatToolbarModule, MatTabsModule],
+    imports: [MatToolbarModule, MatTabsModule, AppModule, MatPaginatorModule],
     declarations: [AppComponent]
   }));
 
