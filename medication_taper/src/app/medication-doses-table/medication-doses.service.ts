@@ -47,7 +47,12 @@ export class MedicationDosesService {
 
   public async createNew( report : IMedication){
     let p = this.getPassword();
-      let x = await this.httpClient.post(this.apiUrls.GetApiURL()+"Api/MedicationDoses", { doseMg : report.DoseTakenMG, consumedDateTime: report.DateTimeConsumed, Password: p, PrescriptionID : report.PrescriptionId}, { headers : {'Content-Type' : "application/json"}}).toPromise().then( x => { console.log("created")});
+      let x = await this.httpClient.post(this.apiUrls.GetApiURL()+"Api/MedicationDoses", { doseMg : report.DoseTakenMG, consumedDateTime: report.DateTimeConsumed, Password: p, PrescriptionID : report.PrescriptionID}, { headers : {'Content-Type' : "application/json"}}).toPromise().then( x => { console.log("created")});
+  }
+
+   public async update( report : IMedication){
+    let p = this.getPassword();
+      let x = await this.httpClient.put(this.apiUrls.GetApiURL()+"Api/MedicationDoses", { doseMg : report.DoseTakenMG, consumedDateTime: report.DateTimeConsumed, Password: p, PrescriptionID : report.PrescriptionID, MedicationDoseID: report.Id}, { headers : {'Content-Type' : "application/json"}}).toPromise().then( x => { console.log("updated")});
   }
 
   public async GetNotesForDay(report : IReport){
@@ -150,7 +155,7 @@ export interface IMedication {
   CreatedUser: string;
   UpdatedDate: string;
   UpdatedUser: string;
-  PrescriptionId: number;
+  PrescriptionID: number;
   DoseTakenMG: number;
   PersonID: number;
   DateTimeConsumed: string;

@@ -3,7 +3,7 @@ import { IMedication, MedicationDosesService } from '../medication-doses-table/m
 import { TimezonesService } from '../timezones.service';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { IPrescription, PrescriptionsService } from '../prescriptions-table/prescriptions.service';
-import { FormControl, FormsModule } from '@angular/forms';
+import { FormControl } from '@angular/forms';
 
 @Component({
     selector: 'app-add-medication',
@@ -29,23 +29,28 @@ public constructor(@Inject(MAT_DIALOG_DATA)
         this.date = this.formatForDatetimeLocal(now);
         this.currentDose = this.CreateNewDose(now, data.prescriptionId);
         
-      } else {
-        this.currentDose = data.dose;
-        
-        // I need to correct the date time because the server is adjusting it.
-        if(this.currentDose.DateTimeConsumed)
-          this.date = this.formatForDatetimeLocal(new Date(this.currentDose.DateTimeConsumed));
-        else
-          this.date = this.formatForDatetimeLocal(new Date(Date.now()));
-      }
+      } 
       
   }
   
   prescriptionFormControl = new FormControl();
   async ngOnInit() {
     this.prescriptions = await this.medicationService.getAllPrescriptionsForPerson();
-    this.selectedPrescriptionId = this.currentDose.PrescriptionId;
+    this.selectedPrescriptionId = this.currentDose?.PrescriptionID ?? 0;
     this.setSelectedPrescription(this.selectedPrescriptionId);
+
+    // If we already have a dose passed to this class.
+    if(this.data.dose){
+        this.currentDose = this.data.dose;
+        this.setSelectedPrescription(this.currentDose.PrescriptionID);        
+        this.tabletWeight_mg = this.selectedPrescription?.DoseMG ?? 0;
+        this.doseWeight_mg  = this.currentDose.DoseTakenMG;
+        // I need to correct the date time because the server is adjusting it.
+        if(this.currentDose.DateTimeConsumed)
+          this.date = this.formatForDatetimeLocal(new Date(this.currentDose.DateTimeConsumed));
+        else
+          this.date = this.formatForDatetimeLocal(new Date(Date.now()));
+    }
   }
 
 
@@ -60,7 +65,7 @@ public constructor(@Inject(MAT_DIALOG_DATA)
       CreatedDate : now.toISOString(),
       UpdatedUser : "",
       UpdatedDate : "",
-      PrescriptionId : prescriptionId
+      PrescriptionID : prescriptionId
     };
     return dose;
   }
@@ -69,10 +74,13 @@ public constructor(@Inject(MAT_DIALOG_DATA)
     this.updateDose(this.currentDose);
     if(this.currentDose?.Id == 0)
       this.service.createNew(this.currentDose); 
+    else
+      this.service.update(this.currentDose);
   }  
   
-  date : string;
-  currentDose : IMedication;
+
+  date !: string;
+  currentDose !: IMedication;
   option = ""; // used for note type links.
 
 
@@ -88,7 +96,7 @@ public constructor(@Inject(MAT_DIALOG_DATA)
       prescriptionId = this.selectedPrescription.Id;
     }
     n.DoseTakenMG = (this.doseWeight_mg / this.tabletWeight_mg)*selectedMg;
-    n.PrescriptionId = this.selectedPrescriptionId;
+    n.PrescriptionID = this.selectedPrescriptionId;
   }
 
   tabletWeight_mg : number = 1;
@@ -97,6 +105,8 @@ public constructor(@Inject(MAT_DIALOG_DATA)
   setSelectedPrescription(prescriptionId : number){
     
     this.selectedPrescription = this.prescriptions.find( x => x.Id == prescriptionId) ?? null;
+    if(this.selectedPrescription)
+      this.selectedPrescriptionId = this.selectedPrescription?.Id
   }
 
   // padding function provided by claude - datetime-local not binding value but datetime type does

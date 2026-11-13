@@ -126,6 +126,16 @@ export class MedicationDosesTableComponent implements OnInit {
       
   }  
 
+  public async edit(report: IReport){
+    let x = await this.dialog.open(AddMedicationComponent, { data : 
+      {
+        prescriptionId : report.PrescriptionID,
+        dose : report
+      }}).afterClosed().toPromise();
+    
+    
+        await this.reload(); 
+  }
   public async showNotes(report : IReport){
     report.ShowNotes = !report.ShowNotes;
   }
